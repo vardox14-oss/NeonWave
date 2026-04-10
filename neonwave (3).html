@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeonWave</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --blue: #1a3fff;
+  --blue-mid: #3358ff;
+  --blue-light: #6680ff;
+  --black: #0a0a0f;
+  --white: #f4f2ee;
+  --muted: rgba(244,242,238,0.45);
+  --border: rgba(244,242,238,0.1);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 28px 64px;
+}
+.nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.nav-brand img { width: 36px; height: 36px; object-fit: contain; border-radius: 6px; }
+.nav-brand span { font-weight: 500; font-size: 17px; color: var(--white); }
+.nav-right { display: flex; align-items: center; gap: 40px; }
+.nav-right a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color .2s; }
+.nav-right a:hover { color: var(--white); }
+.nav-cta {
+  background: var(--white) !important; color: var(--black) !important;
+  padding: 10px 22px !important; border-radius: 100px; font-weight: 500 !important;
+}
+
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; padding: 120px 64px 80px; gap: 80px;
+  position: relative;
+}
+.hero::before {
+  content: ''; position: absolute; top: -200px; right: 0;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(26,63,255,0.12) 0%, transparent 65%);
+  pointer-events: none; z-index: 0;
+}
+
+.hero-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--blue-light); margin-bottom: 32px;
+}
+.hero-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--blue-light); }
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(52px, 5.5vw, 88px);
+  line-height: 1.02; font-weight: 700; margin-bottom: 28px; letter-spacing: -1px;
+}
+h1 em { font-style: italic; font-weight: 400; color: var(--blue-light); }
+
+.hero-desc {
+  font-size: 17px; font-weight: 300; line-height: 1.75;
+  color: var(--muted); max-width: 420px; margin-bottom: 52px;
+}
+
+.btn-dl {
+  display: inline-flex; align-items: center; gap: 14px;
+  background: var(--blue); color: #fff; text-decoration: none;
+  padding: 18px 36px; border-radius: 8px;
+  font-size: 15px; font-weight: 500;
+  transition: background .2s, transform .2s;
+}
+.btn-dl:hover { background: var(--blue-mid); transform: translateY(-2px); }
+.btn-dl-icon { width: 18px; height: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5px; flex-shrink: 0; }
+.btn-dl-icon span { background: rgba(255,255,255,0.85); border-radius: 1px; display: block; }
+.btn-note { display: block; margin-top: 14px; font-size: 12px; color: rgba(244,242,238,0.3); }
+
+.hero-right { position: relative; display: flex; align-items: center; justify-content: center; }
+.hero-visual { position: relative; width: 100%; max-width: 440px; }
+
+.logo-big {
+  display: block; width: 220px; height: 220px; object-fit: contain;
+  margin: 0 auto; border-radius: 32px; position: relative; z-index: 2;
+  filter: drop-shadow(0 40px 80px rgba(26,63,255,0.5));
+  animation: float 5s ease-in-out infinite;
+}
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+.glow-ring {
+  position: absolute; top: 50%; left: 50%;
+  width: 280px; height: 280px; transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,63,255,0.3) 0%, transparent 70%);
+  filter: blur(40px); z-index: 1;
+}
+
+.chip {
+  position: absolute; z-index: 3;
+  background: rgba(15,15,25,0.85);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px); border-radius: 12px;
+  padding: 12px 18px; display: flex; align-items: center; gap: 10px; white-space: nowrap;
+}
+.chip-dot { width: 8px; height: 8px; border-radius: 50%; background: #22dd77; flex-shrink: 0; }
+.chip-label { font-size: 13px; font-weight: 500; }
+.chip-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.chip-1 { top: 10%; right: -20px; animation: chipFloat 6s 0s ease-in-out infinite; }
+.chip-2 { bottom: 15%; left: -30px; animation: chipFloat 6s 1.5s ease-in-out infinite; }
+.chip-3 { top: 55%; right: -10px; animation: chipFloat 6s 3s ease-in-out infinite; }
+@keyframes chipFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+.rule { border: none; border-top: 1px solid var(--border); margin: 0 64px; }
+
+.features { padding: 100px 64px; max-width: 1200px; margin: 0 auto; }
+.features-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 64px; }
+.features-header h2 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 4vw, 58px); font-weight: 700; line-height: 1.05; }
+.features-header h2 em { font-style: italic; font-weight: 400; color: var(--blue-light); }
+.features-header p { max-width: 260px; font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 300; text-align: right; }
+
+.feat-row {
+  display: grid; grid-template-columns: 48px 1fr 1fr;
+  align-items: center; gap: 32px; padding: 32px 0;
+  border-bottom: 1px solid var(--border); transition: background .2s;
+}
+.feat-row:hover { background: rgba(255,255,255,0.02); }
+.feat-row:first-child { border-top: 1px solid var(--border); }
+.feat-num { font-size: 12px; color: rgba(244,242,238,0.2); font-weight: 400; letter-spacing: 1px; }
+.feat-name { font-size: 18px; font-weight: 500; letter-spacing: -0.2px; }
+.feat-desc { font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+.cta { padding: 120px 64px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
+.cta::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(26,63,255,0.15) 0%, transparent 65%);
+  pointer-events: none;
+}
+.cta h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 6vw, 90px); font-weight: 700;
+  line-height: 1.02; max-width: 700px; margin-bottom: 20px;
+  letter-spacing: -1px; position: relative; z-index: 1;
+}
+.cta h2 em { font-style: italic; font-weight: 400; color: var(--blue-light); }
+.cta p { font-size: 16px; color: var(--muted); margin-bottom: 48px; font-weight: 300; position: relative; z-index: 1; }
+.cta .btn-dl { position: relative; z-index: 1; }
+
+footer { border-top: 1px solid var(--border); padding: 32px 64px; display: flex; align-items: center; justify-content: space-between; }
+.footer-brand { display: flex; align-items: center; gap: 10px; }
+.footer-brand img { width: 26px; height: 26px; object-fit: contain; border-radius: 4px; opacity: 0.6; }
+.footer-brand span { font-size: 14px; font-weight: 500; color: rgba(244,242,238,0.35); }
+footer p { font-size: 13px; color: rgba(244,242,238,0.2); }
+
+.fade-up { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 860px) {
+  nav { padding: 22px 28px; }
+  .nav-right a:not(.nav-cta) { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 100px 28px 60px; gap: 60px; text-align: center; }
+  .hero-label { justify-content: center; }
+  .hero-desc { margin: 0 auto 40px; }
+  .hero-right { display: none; }
+  .rule { margin: 0 28px; }
+  .features { padding: 60px 28px; }
+  .features-header { flex-direction: column; gap: 20px; align-items: flex-start; }
+  .features-header p { text-align: left; max-width: 100%; }
+  .feat-row { grid-template-columns: 36px 1fr; }
+  .feat-desc { display: none; }
+  .cta { padding: 80px 28px; }
+  footer { padding: 24px 28px; flex-direction: column; gap: 12px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">
+    <img src="https://i.imgur.com/i2eczJ3.jpeg" alt="NeonWave">
+    <span>NeonWave</span>
+  </a>
+  <div class="nav-right">
+    <a href="#features">Fonctionnalités</a>
+    <a href="https://drive.google.com/file/d/1ggknXiu5yiEaDEz8_lPRK_pZvoQ8KwjR/view?usp=sharing" target="_blank" class="nav-cta">Télécharger</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-label">Application Windows gratuite</span>
+    <h1>La musique<br>sans <em>interruption</em></h1>
+    <p class="hero-desc">
+      Écoute tout Spotify sans pub, sans skip limité, sans abonnement.
+      Installe en 30 secondes et écoute ce que tu veux, quand tu veux.
+    </p>
+    <a class="btn-dl" id="dl" href="https://drive.google.com/file/d/1ggknXiu5yiEaDEz8_lPRK_pZvoQ8KwjR/view?usp=sharing" target="_blank">
+      <div class="btn-dl-icon"><span></span><span></span><span></span><span></span></div>
+      Télécharger pour Windows
+    </a>
+    <span class="btn-note">Windows 10 / 11 · 64-bit · Gratuit</span>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="glow-ring"></div>
+      <img src="https://i.imgur.com/i2eczJ3.jpeg" alt="NeonWave" class="logo-big">
+      <div class="chip chip-1">
+        <div class="chip-dot"></div>
+        <div><div class="chip-label">Zéro pub</div><div class="chip-sub">Écoute continue</div></div>
+      </div>
+
+      <div class="chip chip-2">
+        <div class="chip-dot" style="background:#4488ff"></div>
+        <div><div class="chip-label">Recommandations</div><div class="chip-sub">Rien que pour toi</div></div>
+      </div>
+      <div class="chip chip-3">
+        <div class="chip-dot" style="background:#ffaa22"></div>
+        <div><div class="chip-label">Qualité max</div><div class="chip-sub">Haute fidélité</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="features" id="features">
+  <div class="features-header fade-up">
+    <h2>Tout ce que<br>Spotify te <em>refuse</em></h2>
+    <p>Six raisons pour lesquelles des milliers d'auditeurs ont fait le switch.</p>
+  </div>
+  <div class="feat-list">
+    <div class="feat-row fade-up"><span class="feat-num">01</span><span class="feat-name">Aucune publicité</span><span class="feat-desc">Fini les coupures toutes les 3 chansons. Tu écoutes, c'est tout.</span></div>
+    <div class="feat-row fade-up"><span class="feat-num">02</span><span class="feat-name">Skips illimités</span><span class="feat-desc">Passe autant de morceaux que tu veux, sans jamais atteindre une limite.</span></div>
+    <div class="feat-row fade-up"><span class="feat-num">03</span><span class="feat-name">Recommandations pour toi</span><span class="feat-desc">Découvre de nouveaux artistes et playlists adaptés à tes goûts automatiquement.</span></div>
+
+    <div class="feat-row fade-up"><span class="feat-num">04</span><span class="feat-name">Qualité audio max</span><span class="feat-desc">Haute fidélité sans restriction. Entends chaque détail comme voulu.</span></div>
+    <div class="feat-row fade-up"><span class="feat-num">05</span><span class="feat-name">Shuffle libre</span><span class="feat-desc">Choisis n'importe quel morceau dans n'importe quel ordre.</span></div>
+    <div class="feat-row fade-up"><span class="feat-num">06</span><span class="feat-name">100% gratuit</span><span class="feat-desc">Pas de carte bancaire, pas d'abonnement caché. Pour toujours.</span></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="cta">
+  <h2 class="fade-up">Prêt à écouter<br><em>sans limite ?</em></h2>
+  <p class="fade-up">Télécharge NeonWave et ne regarde plus jamais une pub.</p>
+  <a class="btn-dl fade-up" href="https://drive.google.com/file/d/1ggknXiu5yiEaDEz8_lPRK_pZvoQ8KwjR/view?usp=sharing" target="_blank">
+    <div class="btn-dl-icon"><span></span><span></span><span></span><span></span></div>
+    Télécharger NeonWave
+  </a>
+  <span class="btn-note fade-up" style="margin-top:14px;display:block;color:rgba(244,242,238,0.25);font-size:12px">Windows 10 / 11 · Gratuit · Installation rapide</span>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <img src="https://i.imgur.com/i2eczJ3.jpeg" alt="NeonWave">
+    <span>NeonWave</span>
+  </div>
+  <p>© 2026 NeonWave — Tous droits réservés</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+document.querySelectorAll('.feat-row').forEach((row, i) => { row.style.transitionDelay = (i * 60) + 'ms'; });
+</script>
+</body>
+</html>
